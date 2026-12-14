@@ -11,7 +11,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img src="assets/stats-light.svg" alt="Key results: 92% cold-start gap closed, 0.842 ROC-AUC, 863 leakage-free features, 30% less manual laytime work" width="100%">
+  <img src="assets/stats-light.svg" alt="Key results: 35 to 40 percent AutoIRT error cut, 0.842 ROC-AUC, 5,000 Hugging Face datasets profiled, 30 percent less manual laytime work" width="100%">
 </picture>
 
 </div>
@@ -20,18 +20,28 @@
 
 I like the part of machine learning that comes after the first good number: checking whether it's real, explaining why it works, and putting it somewhere people can use it.
 
-When my YouTube virality model scored 0.771 AUC, I went looking for the catch. I found a channel-level leak, fixed it, and published the honest **0.622** instead. That habit of validating before celebrating is how I work.
+In my AutoIRT research, the headline finding was an unflattering one: on brand-new questions with no answers, it reaches only **31–45%** of its with-answers ranking accuracy, no better than logistic regression. On my YouTube model, I wrote the evaluation rules down before running anything, then ran the frozen code once per country. I report what the data shows.
 
 ## Right now
 
-- **Research with Dr. Yi Zheng (ASU):** replicating *AutoIRT* (Sharpnack et al., 2024) on a real 3,290/585-item DET item bank. I closed the cold-start calibration gap by 92% (Pearson gap 0.344 → 0.027).
-- **Dataset Trust Report:** license, lineage and health scores for Hugging Face datasets, an end-to-end big data project using free tools only, with Spark at the core.
+- **Research Assistant at ASU, with Dr. Yi Zheng:** testing AutoIRT on two public datasets (5.0M answers). Accuracy levels off at about 20 answers per question, and tracing the bias to the model-fitting step cut its error by 35–40%. First-author paper in preparation.
+- **DataTrust, the Dataset Trust Report:** license, lineage and health scores for Hugging Face datasets, built end to end with free tools. 5,000 datasets profiled so far (in progress).
 - **Looking for** new-grad roles in **data science, ML engineering and software engineering**.
 
 ## Selected work
 
 <table>
 <tr>
+<td width="50%" valign="top">
+
+### DataTrust: Dataset Trust Report *(in progress)*
+License, lineage and health scores for Hugging Face datasets. A Spark job and a separate DuckDB version give identical results on the license-conflict check.
+
+**5,000 datasets collected with 0 errors** · 39% have no README and 52% no license tag · 13 license conflicts flagged · lineage mapping at 0.76 precision / 0.51 recall · 190+ tests
+
+`PySpark` `DuckDB` `Docker` `pytest`
+
+</td>
 <td width="50%" valign="top">
 
 ### [Earnings Call & Risk Intelligence Engine](https://github.com/Shalin056/Earnings-Intelligence-Engine)
@@ -42,6 +52,8 @@ ASU capstone. Fuses FinBERT embeddings, Loughran–McDonald sentiment and financ
 `FinBERT` `XGBoost` `SHAP` `LangGraph`
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### [Customer Churn Prediction System](https://github.com/Shalin056/churn-prediction-system)
@@ -52,38 +64,26 @@ Leakage-safe churn model on the real IBM Telco data, with a cost-sensitive ROI f
 `scikit-learn` `Random Forest` `SHAP` `Streamlit`
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
-### [YouTube Virality & Engagement](https://github.com/Shalin056/youtube-engagement-optimizer)
-Predicts virality from pre-publish signals only. Includes hypothesis tests (Mann–Whitney, Kruskal–Wallis, bootstrap A/B) to separate real drivers from noise.
+### [YouTube Engagement & Viral Prediction](https://github.com/Shalin056/youtube-engagement-optimizer)
+Predicts before publishing whether a video lands in the top 25% of its month's trending videos, using only earlier-video channel history and a time-based split.
 
-**AUC 0.771 → 0.622 after fixing my own leak** · 40,500 videos · FastAPI + Tableau dashboard
+**0.718 test AUC, +0.105 over a category-only baseline** (95% CI +0.067 to +0.146) on 6,351 real videos · held up in five other countries (AUC 0.75–0.92) · FastAPI service, 86 tests on GitHub Actions
 
-`XGBoost` `SciPy` `FastAPI` `Tableau`
-
-</td>
-<td width="50%" valign="top">
-
-### [AutoIRT Replication](https://github.com/Shalin056/Autoirt)
-A Monte Carlo EM pipeline for calibrating adaptive-test items from content features alone.
-
-**Difficulty recovery −0.23 → 0.88** with non-linear feature transforms · cold-start Pearson +24% using real-content NLP item generators · replicated across 5 seeds
-
-`Python` `LightGBM` `XGBoost` `NLTK`
+`XGBoost` `scikit-learn` `SHAP` `FastAPI`
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### [Hybrid Swarm Text Classification](https://github.com/Shalin056/HybridSwarm_TextClassification)
-LSTM text classifier on AG News (120K samples) tuned by PSO, GWO and a hybrid of both, with convergence analysis of exploration vs. exploitation.
+### [AutoIRT Research](https://github.com/Shalin056/Autoirt)
+Stress-testing AutoIRT, a method that calibrates adaptive-test questions from their content, against two public datasets and a 100-run simulation.
 
-**89.3% test accuracy**
+**35–40% less error** after tracing its bias to the model-fitting step · beat AutoGluon on held-out answers (log-loss 0.4746 vs. 0.4942, better on 7 of 9 splits, p = 0.039)
 
-`TensorFlow` `Keras` `PSO` `GWO`
+`Python` `NumPy` `SciPy` `AutoGluon`
 
 </td>
 <td width="50%" valign="top">
@@ -99,19 +99,21 @@ Production laytime calculator built during my time at ArcelorMittal Nippon Steel
 </tr>
 </table>
 
+Also on my profile: [Hybrid Swarm Text Classification](https://github.com/Shalin056/HybridSwarm_TextClassification), an LSTM tuned by PSO and GWO that reaches 89.3% test accuracy on AG News.
+
 ## Toolbox
 
 | | |
 | :-- | :-- |
-| **Modeling** | scikit-learn · XGBoost · LightGBM · PyTorch · TensorFlow/Keras · SHAP · LSTM · reinforcement learning |
+| **Modeling** | scikit-learn · XGBoost · LightGBM · AutoGluon · PyTorch · TensorFlow/Keras · SHAP · LSTM · reinforcement learning |
 | **NLP & LLMs** | FinBERT · LangChain · LangGraph · spaCy · NLTK · Gensim · topic modeling (LDA) |
-| **Statistics** | A/B testing · hypothesis testing · regression · time-series CV · cohort and funnel analysis |
-| **Engineering** | Python · SQL · R · Java · JavaScript · Django · React · FastAPI · Docker · GitHub Actions |
-| **Data & cloud** | Pandas · NumPy · BigQuery · PostgreSQL · MongoDB · AWS · Oracle Cloud · Tableau · Streamlit |
+| **Statistics** | item response theory · EM and maximum likelihood · Monte Carlo simulation · A/B and hypothesis testing · Wilcoxon and other nonparametric tests · regression · time-series CV |
+| **Engineering** | Python · SQL · R · Java · JavaScript · Django · React · FastAPI · pytest · Docker · GitHub Actions |
+| **Data & cloud** | Pandas · NumPy · SciPy · PySpark · DuckDB · BigQuery · PostgreSQL · MongoDB · AWS · Oracle Cloud · Tableau · Streamlit |
 
 ## Credentials
 
-Oracle Cloud Infrastructure **Data Science Professional** · **Generative AI Professional** · **AI Foundations Associate** (2025) &nbsp;·&nbsp; AWS Academy **Cloud Foundations**
+Oracle Cloud Infrastructure **Data Science Professional** · **Generative AI Professional** · **AI Foundations Associate** (2025) &nbsp;·&nbsp; AWS Academy **Cloud Foundations** &nbsp;·&nbsp; Google Cloud **Computing Foundations**
 
 <br>
 
