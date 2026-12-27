@@ -44,7 +44,7 @@ License, lineage and health scores for Hugging Face datasets. A Spark job and a 
 </td>
 <td width="50%" valign="top">
 
-### [Earnings Call & Risk Intelligence Engine](https://github.com/Shalin056/Earnings-Intelligence-Engine)
+### [Earnings Intelligence](https://github.com/Shalin056/Earnings-Intelligence)
 ASU capstone. Fuses FinBERT embeddings, Loughran–McDonald sentiment and financial ratios to predict 3-day abnormal returns.
 
 **0.633 held-out ROC-AUC** · DeLong p = 0.012 vs. sentiment-only · 863 features from 917 S&P 500 calls · LangGraph orchestration, Streamlit app
@@ -88,7 +88,7 @@ Stress-testing AutoIRT, a method that calibrates adaptive-test questions from th
 </td>
 <td width="50%" valign="top">
 
-### [LAYTIME](https://github.com/Shalin056/LAYTIME)
+### [Industrial Training](https://github.com/Shalin056/industrial-Training)
 Production laytime calculator built during my time at ArcelorMittal Nippon Steel India, plus structured QA that raised reliability by 25%.
 
 **30% less manual calculation time**
@@ -99,7 +99,7 @@ Production laytime calculator built during my time at ArcelorMittal Nippon Steel
 </tr>
 </table>
 
-Also on my profile: [Hybrid Swarm Text Classification](https://github.com/Shalin056/HybridSwarm_TextClassification), an LSTM tuned by PSO and GWO that reaches 89.3% test accuracy on AG News.
+Also on my profile: [Art Portfolio Website](https://github.com/Shalin056/ArtPortfolio), a portfolio for my drawings, built in Django and exported as a static site on Cloudflare Pages · [Hybrid Swarm Text Classification](https://github.com/Shalin056/HybridSwarm_TextClassification), an LSTM tuned by PSO and GWO that reaches 89.3% test accuracy on AG News.
 
 ## Toolbox
 
